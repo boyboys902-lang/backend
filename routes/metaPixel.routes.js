@@ -7,8 +7,9 @@ const {
   saveMetaPixel,
 } = require("../controllers/metaPixel.controller");
 
-// 🔒 Protect all Meta Pixel routes
-router.get("/", auth, getMetaPixel);
+// Public - visitors need pixel code for tracking
+router.get("/", getMetaPixel);
+// 🔒 Protected - only admin can save
 router.post("/", auth, saveMetaPixel);
 
 module.exports = router;
